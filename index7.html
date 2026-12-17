@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sai Krishna Tirukkovalluri | Software Engineer &amp; AI Engineer</title>
+<meta name="description" content="Software Engineer with Java and Spring Boot backend experience, moving into AI engineering: LLM evaluation, prompt engineering and RAG applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07090f;--card:rgba(18,23,38,.7);--line:rgba(140,160,255,.16);--text:#e9ecf6;--muted:#9aa3b8;--a:#7c8cff;--b:#5fd4c4;--c:#c084fc;--r:16px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+section{padding:96px 0;position:relative}
+h2{font-size:clamp(1.9rem,4.2vw,2.6rem);font-weight:800;margin-bottom:12px}
+.grad{background:linear-gradient(100deg,var(--a),var(--b) 50%,var(--c));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:200% center}}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:44px}
+#net{position:fixed;inset:0;z-index:0;pointer-events:none}
+#glow{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(520px circle at var(--x,50%) var(--y,30%),rgba(124,140,255,.12),transparent 60%)}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--a),var(--b),var(--c))}
+nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(7,9,15,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font:800 1.1rem "Bricolage Grotesque",sans-serif}
+nav ul{display:flex;gap:26px;list-style:none;padding:0;font-size:.95rem;color:var(--muted)}
+nav ul a{position:relative;transition:color .2s}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--b);transition:width .3s}
+nav ul a:hover,nav ul a.on{color:var(--text)}nav ul a:hover::after,nav ul a.on::after{width:100%}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:.95rem;cursor:pointer;background:rgba(255,255,255,.03);color:var(--text);font-family:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+.btn:hover{border-color:var(--b);box-shadow:0 0 0 4px rgba(95,212,196,.1)}
+.btn.primary{background:linear-gradient(100deg,var(--a),var(--b));color:#06090f;border:0}
+.btn.primary:hover{box-shadow:0 10px 30px -8px rgba(124,140,255,.7)}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;width:100%}
+.hi{display:inline-flex;align-items:center;gap:10px;font-size:.9rem;color:var(--b);border:1px solid rgba(95,212,196,.3);padding:5px 14px;border-radius:99px;margin-bottom:22px;background:rgba(95,212,196,.06)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 0 0 rgba(95,212,196,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(95,212,196,0)}100%{box-shadow:0 0 0 0 rgba(95,212,196,0)}}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.4rem);font-weight:800}
+.role{margin:16px 0 8px;font:700 1.3rem "Bricolage Grotesque",sans-serif}
+.type{font:600 1.05rem "Bricolage Grotesque",sans-serif;color:var(--muted);min-height:1.7em;margin-bottom:14px}
+.type b{color:var(--text);font-weight:600}.caret{display:inline-block;width:2px;height:1.05em;background:var(--b);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{color:var(--muted);max-width:52ch;margin-bottom:30px}
+.intro b{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.in{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+/* eval card */
+.eval{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(10px);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 60px -20px rgba(124,140,255,.35);transform-style:preserve-3d}
+.eval .bar{display:flex;gap:6px;margin-bottom:16px;align-items:center}.eval .bar i{width:10px;height:10px;border-radius:50%;background:#2a3250}
+.eval .bar span{margin-left:auto;font-size:.78rem;color:var(--muted)}
+.eval small{color:var(--muted);font-size:.82rem}
+.q{margin:6px 0 16px;font-size:.96rem;color:#d7dcf0}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 13px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid transparent;margin-bottom:9px;font-size:.9rem;opacity:0}.eval.show .row{animation:up .7s forwards}
+.eval.show .r1{animation-delay:.2s}.eval.show .r2{animation-delay:.9s}.eval.show .r3{animation-delay:1.6s}
+.tag{font-size:.76rem;padding:2px 10px;border-radius:99px;white-space:nowrap;align-self:center}
+.ok{background:rgba(95,212,196,.15);color:var(--b)}.bad{background:rgba(255,140,140,.15);color:#ff9d9d}
+.score{height:6px;border-radius:9px;background:#1b2237;overflow:hidden;margin:6px 0 8px}
+.score i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));}.eval.show .score i{animation:fill 1.4s 2.2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fill{to{width:92%}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;padding:0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:center}
+.stat b{display:block;font:800 2.3rem "Bricolage Grotesque",sans-serif}
+.stat span{font-size:.88rem;color:var(--muted)}
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+.about p{color:#c4cadb;margin-bottom:16px;max-width:62ch}
+.facts{display:grid;gap:16px;align-content:start}
+.fact{border-left:2px solid var(--b);padding:4px 0 4px 16px;transition:border-color .3s,transform .3s}
+.fact:hover{border-color:var(--c);transform:translateX(6px)}
+.fact b{display:block;font:700 1.05rem "Bricolage Grotesque",sans-serif}.fact span{color:var(--muted);font-size:.93rem}
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before,.tl .fillline{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .fillline{background:linear-gradient(var(--a),var(--b),var(--c));height:0;bottom:auto;box-shadow:0 0 12px var(--a)}
+.job{position:relative;margin-bottom:28px}
+.job::before{content:"";position:absolute;left:-34px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--b);box-shadow:0 0 0 5px rgba(95,212,196,.12)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;backdrop-filter:blur(8px);position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(124,140,255,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-bottom:6px}
+.job h3{font-size:1.3rem}.when{color:var(--b);font-weight:600;font-size:.95rem}
+.org{color:var(--muted);margin-bottom:16px}
+.job ul{padding-left:20px;display:grid;gap:9px;color:#c4cadb}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font-size:.84rem;padding:4px 12px;border-radius:99px;background:rgba(124,140,255,.1);border:1px solid rgba(124,140,255,.25);color:#c8d2ff;transition:background .2s,transform .2s}
+.chip:hover{background:rgba(124,140,255,.22);transform:translateY(-2px)}
+.now{font-size:.75rem;padding:2px 10px;border-radius:99px;background:rgba(95,212,196,.15);color:var(--b);margin-left:8px;vertical-align:middle;font-family:"Source Sans 3",sans-serif;letter-spacing:0}
+figure{margin-top:26px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a0d14;cursor:zoom-in}
+figure img{display:block;width:100%;height:auto;transition:transform .5s}
+figure:hover img{transform:scale(1.02)}
+figcaption{padding:12px 16px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(4,6,10,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+#lb.open{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:12px}
+/* skills */
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);margin-bottom:36px}
+.track{display:flex;gap:14px;width:max-content;animation:scroll 38s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.track span{padding:9px 20px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-weight:600;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.skill h3{font-size:1.05rem;margin-bottom:14px}
+.skill div{display:flex;flex-wrap:wrap;gap:8px}
+.skill span{font-size:.9rem;padding:3px 11px;border-radius:8px;background:rgba(255,255,255,.06)}
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:26px}
+.proj{display:flex;flex-direction:column;transition:transform .15s ease-out;will-change:transform}
+.proj h3{font-size:1.3rem;margin-bottom:8px}.proj p{color:#c4cadb;margin-bottom:14px}
+.proj ul{padding-left:20px;color:var(--muted);font-size:.95rem;display:grid;gap:6px;margin-bottom:6px}
+.proj .chips{margin:12px 0 22px}.proj .btn{margin-top:auto;align-self:flex-start}
+/* education */
+.edu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.edu h3{font-size:1.25rem}.edu p{color:var(--muted)}
+.cg{font:800 2rem "Bricolage Grotesque",sans-serif;text-align:right}.cg small{display:block;font:400 .85rem "Source Sans 3",sans-serif;color:var(--muted)}
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+.links{display:grid;gap:12px;margin-top:24px}
+.links a{color:var(--b);width:fit-content;border-bottom:1px solid transparent;transition:border-color .2s}.links a:hover{border-color:var(--b)}
+form{display:grid;gap:14px}
+label{font-size:.9rem;color:var(--muted);display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--text);background:rgba(10,13,22,.8);border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 4px rgba(95,212,196,.1)}
+textarea{min-height:130px;resize:vertical}
+.note{font-size:.85rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem;text-align:center;position:relative;z-index:2}
+.duo{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;backdrop-filter:blur(10px);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 60px -20px rgba(124,140,255,.35)}
+.duo-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.duo-h small{color:var(--muted);font:.82rem ui-monospace,Menlo,monospace}
+.seg{position:relative;display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:rgba(255,255,255,.04);min-width:210px}
+.seg button{position:relative;z-index:1;flex:1;background:none;border:0;color:var(--muted);padding:7px 18px;border-radius:99px;font:600 .9rem "Source Sans 3",sans-serif;cursor:pointer;transition:color .3s}
+.seg button.on{color:#06090f}
+.pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:linear-gradient(100deg,var(--a),var(--b));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nodes{--pad:34px;--dot:16px;--dx:10px;--dy:3px;position:relative;padding-left:var(--pad)}
+.nodes::before{content:"";position:absolute;left:calc(var(--dx) - 1px);top:calc(var(--dy) + var(--dot)/2);bottom:30px;width:2px;background:var(--line)}
+.nd{position:relative;padding-bottom:18px;opacity:.4;transition:opacity .5s}
+.nd::before{content:"";box-sizing:border-box;position:absolute;left:calc(var(--dx) - var(--pad) - var(--dot)/2);top:var(--dy);width:var(--dot);height:var(--dot);border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:background .4s,border-color .4s,box-shadow .4s}
+.nd.on{opacity:1}.nd.on::before{background:var(--b);border-color:var(--b);box-shadow:0 0 14px var(--b)}
+.nd b{display:block;font:700 1rem "Bricolage Grotesque",sans-serif}.nd span{font-size:.88rem;color:var(--muted);line-height:1.45;display:block}
+.pk{position:absolute;left:var(--dx);top:calc(var(--dy) + var(--dot)/2);width:12px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(124,140,255,.35),0 0 18px var(--a);transition:top .6s cubic-bezier(.5,0,.2,1);z-index:2}
+.duo-f{margin-top:4px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem;color:#c4cadb;min-height:3.4em}
+.duo-f b{color:var(--b)}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -30px #000,0 0 50px -25px rgba(124,140,255,.5);backdrop-filter:blur(10px)}
+.ch{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#06090f;font:800 .8rem "Bricolage Grotesque",sans-serif}
+.ch b{display:block;font-size:.95rem;line-height:1.25}.ch small{color:var(--b);font-size:.78rem}
+.msgs{height:340px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.m{max-width:90%;padding:10px 14px;border-radius:14px;font-size:.93rem;line-height:1.55;opacity:0;animation:up .4s forwards}
+.m.bot{background:rgba(124,140,255,.12);border:1px solid rgba(124,140,255,.2);border-top-left-radius:4px;align-self:flex-start}
+.m.me{background:linear-gradient(100deg,var(--a),var(--b));color:#06090f;font-weight:600;border-top-right-radius:4px;align-self:flex-end}
+.dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--muted);margin:0 2px;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
+.qs{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 8px;border-top:1px solid var(--line)}
+.qs button{font:600 .85rem "Source Sans 3",sans-serif;color:#c8d2ff;background:rgba(124,140,255,.1);border:1px solid rgba(124,140,255,.28);border-radius:99px;padding:6px 14px;cursor:pointer;transition:background .2s,transform .2s}
+.qs button:hover:not(:disabled){background:rgba(124,140,255,.24);transform:translateY(-2px)}
+.qs button:disabled{opacity:.45;cursor:default}.qs button.asked{border-color:rgba(95,212,196,.4);color:var(--b)}
+.cnote{padding:0 16px 14px;font-size:.78rem;color:var(--muted)}
+.tagc{font:600 .9rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--b);margin-bottom:10px;display:block}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:40px}
+.step{position:relative;overflow:visible;padding:22px 18px}
+.step em{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#06090f;font-weight:800;margin-bottom:14px}
+.step h3{font-size:1.02rem;margin-bottom:6px}.step p{font-size:.88rem;color:var(--muted);line-height:1.5}
+.step:not(:last-child)::before{content:"";position:absolute;top:39px;right:-16px;width:16px;height:2px;background:linear-gradient(90deg,var(--a),var(--b));animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.callouts{display:grid;gap:14px}.callouts .card{padding:20px}
+.callouts b{display:block;color:var(--b);font:700 .98rem "Bricolage Grotesque",sans-serif;margin-bottom:4px}.callouts span{font-size:.92rem;color:#c4cadb}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.show{opacity:1;transform:none}
+@media(max-width:820px){
+ #burger{display:block}
+ nav ul{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,9,15,.97);border-bottom:1px solid var(--line)}
+ nav ul.open{display:flex}nav ul a{display:block;padding:14px 24px}
+ .hero .wrap,.about,.contact{grid-template-columns:1fr;gap:36px}
+ section{padding:68px 0}.card{padding:22px}.cg{text-align:left}.demo{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}html{scroll-behavior:auto}.rv,.in,.row{opacity:1;transform:none}.score i{width:92%}}
+@media(max-width:980px){.flow{grid-template-columns:repeat(2,1fr)}.step::before{display:none!important}}
+@media(max-width:560px){.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="net" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div><div id="prog"></div>
+
+<nav><div class="wrap">
+ <a class="logo" href="#top">Sai<span class="grad"> Krishna</span></a>
+ <button id="burger" aria-label="Toggle menu">Menu</button>
+ <ul id="menu">
+  <li><a href="#about">About</a></li><li><a href="#workflow">Workflow</a></li><li><a href="#experience">Experience</a></li>
+  <li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+  <li><a href="assets/Sai_Krishna_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+ <div>
+  <span class="hi in" style="animation-delay:.1s"><i class="dot"></i>Open to Software &amp; AI Engineering roles</span>
+  <h1 class="in" style="animation-delay:.25s">Sai Krishna <span class="grad">Tirukkovalluri</span></h1>
+  <p class="role in" style="animation-delay:.4s">Software Engineer | AI Engineer</p>
+  <p class="type in" style="animation-delay:.5s" aria-live="off">I build <b id="tw"></b><span class="caret"></span></p>
+  <p class="intro in" style="animation-delay:.6s">Software Engineer with 2 years of experience building enterprise backend applications using Java and Spring Boot, with hands-on experience in AI evaluation, prompt engineering, and coding agent assessment. Exploring LLM applications, RAG systems, and agentic AI to build intelligent, reliable software solutions.</p>
+  <div class="cta in" style="animation-delay:.75s">
+   <a class="btn primary mag" href="#experience">View My Work</a>
+   <a class="btn mag" href="assets/Sai_Krishna_Resume.pdf" target="_blank" rel="noopener">View Resume</a>
+   <a class="btn mag" href="#contact">Contact Me</a>
+   <a class="btn mag" href="https://github.com/Saikrish-9" target="_blank" rel="noopener">GitHub</a>
+   <a class="btn mag" href="https://www.linkedin.com/in/tirukkovalluri-sai-krishna-2ba66022a/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+ </div>
+ <div class="duo in" id="duo" style="animation-delay:.5s">
+  <div class="duo-h">
+   <div class="seg" role="tablist" aria-label="Choose a path">
+    <i class="pill"></i>
+    <button class="on" role="tab" aria-selected="true" data-m="0">Backend</button>
+    <button role="tab" aria-selected="false" data-m="1">AI</button>
+   </div>
+   <small id="duoCap">Request path</small>
+  </div>
+  <div class="nodes" id="nodes" aria-live="off"></div>
+  <p class="duo-f" id="duoMeta"></p>
+ </div>
+</div></header>
+
+<div class="marq" style="margin:0 0 56px;position:relative;z-index:2"><div class="track" id="trk"></div></div>
+
+<section style="padding:0 0 40px"><div class="wrap stats rv">
+ <div class="stat"><b class="grad"><em data-to="50" data-suf="+" style="font-style:normal">0</em></b><span>clients served across 4 microservices</span></div>
+ <div class="stat"><b class="grad"><em data-to="290" data-suf="ms" style="font-style:normal">0</em></b><span>API response time, down from 450ms</span></div>
+ <div class="stat"><b class="grad"><em data-to="65" data-suf="%" style="font-style:normal">0</em></b><span>less manual test scripting with an AI tool</span></div>
+ <div class="stat"><b class="grad"><em data-to="45" data-suf=" min" style="font-style:normal">0</em></b><span>deploy cycle, down from 120 minutes</span></div>
+ <div class="stat"><b class="grad"><em data-to="500" data-suf="+" style="font-style:normal">0</em></b><span>DSA problems solved on LeetCode</span></div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+ <div class="rv">
+  <span class="tagc">// about</span>
+  <h2>I build backends, and now I <span class="grad">test the AI</span> that writes them.</h2>
+  <p>I'm a software engineer with about two years of experience building backend services for enterprise workforce management. At UKG I worked on timesheet submission and approval APIs in Java, Spring Boot and MySQL, then extended that into test automation, CI/CD and production monitoring.</p>
+  <p>My most useful project there was an internal tool that connected Claude Code to a Selenium framework to generate locators and test scripts. It gave me a close look at what LLMs do well in real engineering work, and where they fail.</p>
+  <p>Since April 2026 I've been doing freelance AI evaluation work: writing adversarial prompts, comparing and annotating model responses, and testing coding agents. Alongside that I build my own projects, including a RAG medical chatbot and a microservices retail platform. I'm looking for Software Engineer, Backend and AI Engineer roles that combine both sides.</p>
+ </div>
+  <div class="chat" id="chat">
+  <div class="ch"><span class="av">SK</span><div><b>Ask Sai</b><small>● Pick a question</small></div></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="qs" id="qs"></div>
+  <p class="cnote">Answers are written by me from my resume, not generated.</p>
+ </div>
+</div></section>
+
+<section id="workflow"><div class="wrap">
+ <span class="tagc rv">// how I evaluate AI</span>
+ <h2 class="rv">From a tricky prompt to a <span class="grad">better model</span></h2>
+ <p class="lead rv">The loop I follow in my freelance evaluation work, from designing the test to feeding results back into model improvement.</p>
+ <div class="flow rv">
+  <div class="card step"><em>1</em><h3>Design the prompt</h3><p>Ambiguous, adversarial and edge-case prompts that stress the model.</p></div>
+  <div class="card step"><em>2</em><h3>Compare responses</h3><p>Review AI-generated answers side by side for quality.</p></div>
+  <div class="card step"><em>3</em><h3>Annotate</h3><p>Label responses to support SFT and RLHF.</p></div>
+  <div class="card step"><em>4</em><h3>Flag failures</h3><p>Hallucinations, logical inconsistencies and quality issues.</p></div>
+  <div class="card step"><em>5</em><h3>Benchmark and optimize</h3><p>Feed findings back into benchmarking and prompt optimization.</p></div>
+  </div>
+ <div class="demo">
+  <div class="eval tilt" aria-label="Illustration of an LLM response evaluation">
+  <div class="bar"><i></i><i></i><i></i><span>eval session</span></div>
+  <small>Prompt under test</small>
+  <p class="q">“Refactor this method and explain why the original throws a NullPointerException.”</p>
+  <div class="row r1"><span>Response A: fixes the bug, explanation matches the code</span><span class="tag ok">Accurate</span></div>
+  <div class="row r2"><span>Response B: confident explanation of a bug that isn't there</span><span class="tag bad">Hallucination</span></div>
+  <div class="row r3" style="display:block"><small>Preference: A over B</small><div class="score"><i></i></div><small>The judgment I apply to model output, with an engineer's eye for the code.</small></div>
+ </div>
+  <div class="callouts rv">
+   <div class="card"><b>What the prompts test</b><span>Reasoning, coding, factual accuracy and instruction following.</span></div>
+   <div class="card"><b>Coding agents</b><span>Code generation, debugging, testing and codebase understanding.</span></div>
+   <div class="card"><b>An engineer's eye</b><span>Two years of backend and test-automation work shapes how I judge generated code.</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+ <span class="tagc rv">// experience</span>
+ <h2 class="rv">Enterprise engineering, then <span class="grad">AI evaluation</span></h2>
+ <p class="lead rv">Enterprise backend engineering, plus current hands-on work evaluating and improving AI systems.</p>
+ <div class="tl" id="tl"><div class="fillline" id="fl"></div>
+
+ <article class="job rv"><div class="card">
+  <header><h3>AI Prompt Engineering &amp; Agent Evaluation<span class="now">Current</span></h3><span class="when">Apr 2026 – Present</span></header>
+  <p class="org">Freelance, via the DataAnnotation platform (US clients) · Remote</p>
+  <ul>
+   <li>Evaluated and improved LLM responses through prompt engineering and quality assessment.</li>
+   <li>Designed ambiguous, adversarial and edge-case prompts to test reasoning, coding, factual accuracy and instruction following.</li>
+   <li>Compared and annotated AI-generated responses for model improvement, including SFT and RLHF workflows.</li>
+   <li>Identified hallucinations, logical inconsistencies and response quality issues.</li>
+   <li>Evaluated AI coding agents on code generation, debugging, testing and codebase understanding.</li>
+   <li>Contributed to AI benchmarking and prompt optimization.</li>
+  </ul>
+  <div class="chips"><span class="chip">LLM Evaluation</span><span class="chip">Prompt Engineering</span><span class="chip">RLHF / SFT</span><span class="chip">AI Coding Agents</span><span class="chip">Benchmarking</span></div>
+  <figure id="proof">
+   <img src="assets/freelance-proof.png" alt="Platform inbox announcement inviting me to a Claude Code model comparison project, open to workers who created or reviewed its prompts" loading="lazy">
+   <figcaption>Platform notification (click to enlarge): early access to a Claude Code model-comparison project, offered to contributors who created or reviewed its prompts.</figcaption>
+  </figure>
+ </div></article>
+
+ <article class="job rv"><div class="card">
+  <header><h3>Software Engineer 1</h3><span class="when">Aug 2024 – Feb 2026</span></header>
+  <p class="org">UKG (Ultimate Kronos Group) · Noida, India</p>
+  <ul>
+   <li>Built backend services and REST APIs for enterprise timesheet submission and approval workflows serving 50+ clients across 4 microservices, using Spring Boot controllers and MySQL data access layers for the Time &amp; Allowance platform.</li>
+   <li>Cut average API response time from 450ms to 290ms on timesheet validation endpoints by adding MySQL composite indexes on frequently queried columns.</li>
+   <li>Built an AI-powered developer tool integrating Claude Code with Selenium to analyze HTML DOMs, generate XPath locators and produce executable test scripts, reducing manual scripting effort by 65%.</li>
+   <li>Contributed to migrating the enterprise automation framework from Java 8 to Java 17, upgrading RestAssured and core dependencies for 10+ engineering teams.</li>
+   <li>Developed CI/CD pipelines with GitHub Actions and custom TypeScript actions covering automated testing, Docker image builds and deployments, reducing deployment cycle time from 120 to 45 minutes.</li>
+   <li>Enabled real-time issue detection with under 5 minute alert response for production services, using Splunk, Grafana dashboards with threshold alerts, and Spring Boot Actuator health endpoints.</li>
+   <li>Worked with engineering and QA teams to troubleshoot production issues and support continuous delivery.</li>
+  </ul>
+  <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">REST APIs</span><span class="chip">MySQL</span><span class="chip">Microservices</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Splunk</span><span class="chip">Grafana</span><span class="chip">Selenium</span></div>
+ </div></article>
+ </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+ <span class="tagc rv">// projects</span>
+ <h2 class="rv">AI and backend projects I've <span class="grad">built</span></h2>
+ <p class="lead rv">Two projects that show both halves of my work: AI applications and production-style backend systems.</p>
+ <div class="projects rv">
+  <article class="card proj tilt">
+   <h3>Medical Chatbot (RAG)</h3>
+   <p>A medical question-answering chatbot that retrieves from a document knowledge base before generating answers.</p>
+   <ul><li>Retrieval-Augmented Generation pipeline built with LangChain</li><li>Pinecone vector database with HuggingFace embeddings for semantic search</li><li>Ollama-based LLM for response generation, Flask backend APIs</li><li>Deployed with Docker on AWS EC2 and ECR, with GitHub Actions CI/CD</li></ul>
+   <div class="chips"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">Pinecone</span><span class="chip">Ollama</span><span class="chip">Flask</span><span class="chip">Docker</span><span class="chip">AWS</span></div>
+   <a class="btn" href="https://github.com/saikrish-9/medical-chatbot" target="_blank" rel="noopener">View on GitHub</a>
+  </article>
+  <article class="card proj tilt">
+   <h3>Microservices Retail Platform</h3>
+   <p>A full-stack e-commerce platform split into independent services, deployed on Kubernetes.</p>
+   <ul><li>Separate Product, Order, Inventory and Notification services</li><li>RESTful APIs in Java and Spring Boot, React.js frontend</li><li>API Gateway routing on a Kubernetes (Kind) cluster</li><li>Containerized with Docker, observability with Grafana</li></ul>
+   <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">React</span><span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Grafana</span></div>
+   <a class="btn" href="https://github.com/saikrish-9/springboot-microservices" target="_blank" rel="noopener">View on GitHub</a>
+  </article>
+ </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <span class="tagc rv">// skills</span>
+ <h2 class="rv">Tools I <span class="grad">work with</span></h2>
+ <p class="lead rv">Tools I've used in professional work or in the projects below.</p>
+  <div class="skills rv">
+  <div class="card skill"><h3 class="grad">Programming</h3><div><span>Java</span><span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span></div></div>
+  <div class="card skill"><h3 class="grad">Backend</h3><div><span>Spring Boot</span><span>REST APIs</span><span>Microservices</span><span>System Design</span></div></div>
+  <div class="card skill"><h3 class="grad">AI / ML</h3><div><span>LLMs</span><span>Prompt Engineering</span><span>RAG</span><span>LLM Evaluation</span><span>Vector Databases</span><span>Embeddings</span></div></div>
+  <div class="card skill"><h3 class="grad">Tools</h3><div><span>Git</span><span>Docker</span><span>Kubernetes</span><span>GitHub Actions</span><span>AWS</span><span>MySQL</span></div></div>
+ </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+ <span class="tagc rv">// education</span>
+ <h2 class="rv">Where I <span class="grad">studied</span></h2>
+ <div class="card edu rv">
+  <div><h3>B.Tech in Computer Science and Engineering</h3><p>National Institute of Technology Calicut, Kerala, India · 2020 – 2024</p></div>
+  <div class="cg grad">7.39<small>CGPA</small></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+ <div class="rv">
+  <span class="tagc">// contact</span>
+  <h2>Let's build something that <span class="grad">works</span>.</h2>
+  <p class="lead" style="margin-bottom:0">Hiring for a backend or AI engineering role, or have a project in mind? Send a message.</p>
+  <div class="links">
+   <a href="mailto:tsaikrishna2930@gmail.com">tsaikrishna2930@gmail.com</a>
+   <a href="https://www.linkedin.com/in/tirukkovalluri-sai-krishna-2ba66022a/" target="_blank" rel="noopener">LinkedIn</a>
+   <a href="https://github.com/Saikrish-9" target="_blank" rel="noopener">GitHub</a>
+   <a href="https://leetcode.com/u/saikrishna2003/" target="_blank" rel="noopener">LeetCode</a>
+   <a href="assets/Sai_Krishna_Resume.pdf" download="Sai_Krishna_Resume.pdf">Download resume</a>
+  </div>
+ </div>
+ <form id="cf" class="rv">
+  <label>Name<input name="name" required autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label>Message<textarea name="message" required></textarea></label>
+  <button class="btn primary" type="submit">Send message</button>
+  <p class="note" id="status" role="status">This opens your email app with the message filled in.</p>
+ </form>
+</div></section>
+
+<footer>© <span id="yr"></span> Sai Krishna Tirukkovalluri</footer>
+<div id="lb"><img alt="Freelance platform notification, enlarged"></div>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* neural-network background */
+var cv=$('#net'),cx=cv.getContext('2d'),W,H,pts=[],m={x:-999,y:-999};
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;var n=Math.min(85,Math.floor(W*H/17000));pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35})}
+size();addEventListener('resize',size);
+function draw(){cx.clearRect(0,0,W,H);
+ for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+  var dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<140){p.x+=dx/d*.6;p.y+=dy/d*.6}
+  cx.beginPath();cx.arc(p.x,p.y,1.6,0,6.3);cx.fillStyle='rgba(150,170,255,.7)';cx.fill();
+  for(var j=i+1;j<pts.length;j++){var q=pts[j],l=Math.hypot(p.x-q.x,p.y-q.y);if(l<125){cx.strokeStyle='rgba(124,140,255,'+(.2*(1-l/125))+')';cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+  if(d<170){cx.strokeStyle='rgba(95,212,196,'+(.35*(1-d/170))+')';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(m.x,m.y);cx.stroke()}}
+ if(!rm)requestAnimationFrame(draw)}
+draw();
+
+/* about: ask-me chat */
+(function(){
+ var Q=[
+  ["What do you build?","Backend services in Java and Spring Boot. At UKG I built REST APIs and MySQL data layers for timesheet submission and approval workflows, serving 50+ clients across 4 microservices."],
+  ["What's your AI experience?","Two sides. Since April 2026 I do freelance AI evaluation: adversarial prompts, comparing and annotating responses, flagging hallucinations and testing coding agents. I also built a RAG medical chatbot with LangChain, Pinecone and Ollama, and an AI tool at UKG that connected Claude Code to Selenium and cut manual scripting effort by 65%."],
+  ["Why move toward AI?","Building the Claude Code and Selenium tool showed me how useful LLMs are in real engineering work, and how much they need careful evaluation. That is the work I do now, and I want to build on it as an engineer."],
+  ["How do you ship code?","GitHub Actions pipelines with custom TypeScript actions for tests, Docker builds and deployments, which cut deploy time from 120 to 45 minutes. In production I used Splunk, Grafana and Spring Boot Actuator for monitoring."],
+  ["What are you looking for?","Software Engineer, Backend or AI Engineer roles where Java services and AI systems meet. You can reach me from the contact section below."]];
+ var box=$('#msgs'),qs=$('#qs'),busy=false,started=false;
+ function add(c){var d=document.createElement('div');d.className='m '+c;box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
+ function lock(v){$$('button',qs).forEach(function(b){b.disabled=v})}
+ function ask(i){if(busy)return;busy=true;lock(true);
+  add('me').textContent=Q[i][0];var t=add('bot');t.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+  function done(){busy=false;lock(false);qs.children[i].classList.add('asked')}
+  if(rm){t.textContent=Q[i][1];return done()}
+  setTimeout(function(){var a=Q[i][1],k=0;t.textContent='';(function w(){k+=2;t.textContent=a.slice(0,k);box.scrollTop=box.scrollHeight;if(k<a.length)setTimeout(w,14);else done()})()},700)}
+ Q.forEach(function(q,i){var b=document.createElement('button');b.type='button';b.textContent=q[0];b.onclick=function(){ask(i)};qs.appendChild(b)});
+ add('bot').textContent="Hi, I'm Sai. Tap a question and I'll answer.";
+ new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!started){started=true;o.disconnect();setTimeout(function(){ask(0)},900)}},{threshold:.5}).observe($('#chat'));
+})();
+
+/* hero: backend vs AI request path */
+(function(){
+ var D=[{cap:'Request path',meta:'<b>450ms → 290ms</b> average API response on timesheet validation after adding MySQL indexes.',n:[
+  ['Client request','Timesheet submission or approval call'],['Spring Boot controller','REST endpoint receives and validates the request'],['Service layer','Approval workflow business logic'],['MySQL','Composite indexes on frequently queried columns'],['JSON response','Watched with Splunk, Grafana and Actuator health endpoints']]},
+ {cap:'Retrieval path',meta:'<b>Medical chatbot:</b> LangChain, Pinecone and Ollama, deployed with Docker on AWS.',n:[
+  ['User question','A medical query arrives through Flask APIs'],['Embeddings','HuggingFace embeddings encode the question'],['Vector search','Pinecone returns the most relevant documents'],['LLM','Ollama-based model answers from the retrieved context'],['Answer','Served from a Docker container on AWS EC2']]}];
+ var box=$('#nodes'),btns=$$('#duo .seg button'),pill=$('#duo .pill'),mode=0,auto=true,tm=[];
+ function show(m){mode=m;tm.forEach(clearTimeout);tm=[];
+  btns.forEach(function(b,i){b.classList.toggle('on',i===m);b.setAttribute('aria-selected',i===m)});
+  pill.style.transform='translateX('+(m*100)+'%)';
+  $('#duoCap').textContent=D[m].cap;$('#duoMeta').innerHTML=D[m].meta;
+  box.innerHTML='<i class="pk"></i>'+D[m].n.map(function(x){return '<div class="nd"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  var it=$$('.nd',box),pk=$('.pk',box),cs=getComputedStyle(box),cy=parseFloat(cs.getPropertyValue('--dy'))+parseFloat(cs.getPropertyValue('--dot'))/2;
+  if(rm){it.forEach(function(e){e.classList.add('on')});pk.style.display='none';return}
+  it.forEach(function(el,i){tm.push(setTimeout(function(){it.forEach(function(x,j){x.classList.toggle('on',j<=i)});pk.style.top=(el.offsetTop+cy)+'px'},400+i*950))});
+  tm.push(setTimeout(function(){show(auto?1-m:m)},400+it.length*950+2200))}
+ btns.forEach(function(b){b.onclick=function(){auto=false;show(+b.dataset.m)}});
+ show(0);
+})();
+
+/* pointer: glow, tilt, spotlight, magnetic */
+addEventListener('mousemove',function(e){m.x=e.clientX;m.y=e.clientY;var g=$('#glow');g.style.setProperty('--x',e.clientX+'px');g.style.setProperty('--y',e.clientY+'px')});
+$$('.card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+if(!rm&&matchMedia('(hover:hover)').matches){
+ $$('.tilt').forEach(function(t){t.addEventListener('mousemove',function(e){var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='perspective(900px) rotateY('+x*9+'deg) rotateX('+-y*9+'deg) translateZ(0)'});t.addEventListener('mouseleave',function(){t.style.transform=''})});
+ $$('.mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})})}
+
+/* typing */
+var words=['Java and Spring Boot backend applications','LLM evaluation workflows','RAG applications','CI/CD and observability pipelines'],wi=0,ci=0,del=false,tw=$('#tw');
+function type(){var w=words[wi];tw.textContent=w.slice(0,ci);
+ if(rm){tw.textContent=words[0];return}
+ if(!del&&ci===w.length){del=true;return setTimeout(type,1700)}
+ if(del&&ci===0){del=false;wi=(wi+1)%words.length}
+ ci+=del?-1:1;setTimeout(type,del?28:60)}
+type();
+
+/* reveal + counters */
+function count(el){var to=+el.dataset.to,s=el.dataset.suf||'',t0=null;(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+s;if(p<1)requestAnimationFrame(f)})(performance.now())}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');$$('[data-to]',e.target).forEach(count);io.unobserve(e.target)}})},{threshold:.12});
+$$('.rv,.eval').forEach(function(el){io.observe(el)});
+
+/* skills marquee */
+var sk=['Java','Spring Boot','Python','REST APIs','Microservices','MySQL','LLM Evaluation','Prompt Engineering','RAG','Docker','Kubernetes','GitHub Actions','AWS','LangChain','Pinecone','Selenium','TypeScript','Grafana'];
+$('#trk').innerHTML=sk.concat(sk).map(function(s){return '<span>'+s+'</span>'}).join('');
+
+/* progress, timeline fill, active nav */
+var secs=$$('section[id]'),links=$$('#menu a');
+function onScroll(){var h=document.documentElement,sc=h.scrollTop;$('#prog').style.width=(sc/(h.scrollHeight-h.clientHeight)*100)+'%';
+ var tl=$('#tl'),r=tl.getBoundingClientRect(),p=Math.min(Math.max((innerHeight*.6-r.top)/r.height,0),1);$('#fl').style.height=(p*(r.height-12))+'px';
+ var cur='';secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* menu, lightbox, form */
+$('#burger').onclick=function(){$('#menu').classList.toggle('open')};links.forEach(function(a){a.onclick=function(){$('#menu').classList.remove('open')}});
+var lb=$('#lb');$('#proof').onclick=function(){$('img',lb).src=$('img',this).src;lb.classList.add('open')};lb.onclick=function(){lb.classList.remove('open')};
+addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
+$('#cf').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(this),body='From: '+f.get('name')+' ('+f.get('email')+')\n\n'+f.get('message');
+ location.href='mailto:tsaikrishna2930@gmail.com?subject='+encodeURIComponent('Portfolio message from '+f.get('name'))+'&body='+encodeURIComponent(body);
+ $('#status').textContent='Opening your email app. If nothing opens, email tsaikrishna2930@gmail.com directly.'});
+})();
+</script>
+</body>
+</html>
